@@ -17,23 +17,23 @@
 
 - date: 2025-12-22
   type: seminar
-  text: "Prof. Jo gave a seminar on *Representation Learning for Multimodal Data Bridging Inter-Modality Gaps* at **ETRI**."
+  text: "Prof. Jo gave a seminar on “Representation Learning for Multimodal Data Bridging Inter-Modality Gaps” at **ETRI**."
 
 - date: 2025-09-01
   type: seminar
-  text: "Prof. Jo contributed an online lecture, *Causality-Inspired Representation Learning for Domain Generalization*, to the graduate course *Deep Learning and Domain Adaptation for Medical Diagnosis* at **Dankook University** (Fall 2025)."
+  text: "Prof. Jo contributed an online lecture, “Causality-Inspired Representation Learning for Domain Generalization”, to the graduate course “Deep Learning and Domain Adaptation for Medical Diagnosis” at **Dankook University** (Fall 2025)."
 
 - date: 2025-07-11
   type: seminar
-  text: "Prof. Jo gave an invited seminar on *Deep Learning with Multimodal Data* at **Chung-Ang University**."
+  text: "Prof. Jo gave an invited seminar on “Deep Learning with Multimodal Data” at **Chung-Ang University**."
 
 - date: 2025-07-02
   type: seminar
-  text: "Prof. Jo gave a lecture on *Deep Learning with Multimodal Data* at the **4th CO-Week Academy**."
+  text: "Prof. Jo gave a lecture on “Deep Learning with Multimodal Data” at the **4th CO-Week Academy**."
 
 - date: 2025-05-19
   type: seminar
-  text: "Prof. Jo gave a talk, *In the Era of the AI Tools*, at the **BK Lunch Seminar**, Kyungpook National University."
+  text: "Prof. Jo gave a talk, “In the Era of the AI Tools”, at the **BK Lunch Seminar**, Kyungpook National University."
 
 - date: 2026-09-01
   type: paper
@@ -41,7 +41,7 @@
 
 - date: 2026-06-01
   type: project
-  text: "Our project ‘멀티모달 AI를 위한 이질적 특징 간 지식전파 연구’ has been selected for the **KNU More Action Stepping-Stone Grant** (KNU 기초연구지원사업 ‘More Action 개인 디딤돌 사업’)."
+  text: "Our project “멀티모달 AI를 위한 이질적 특징 간 지식전파 연구” has been selected for the **KNU More Action Stepping-Stone Grant** (KNU 기초연구지원사업 ‘More Action 개인 디딤돌 사업’)."
 
 - date: 2026-04-01
   type: paper
