@@ -63,6 +63,11 @@ on:
       - "!README.md"
   workflow_dispatch:
 
+# KNU-PIL: when two uploads land close together, cancel the older run so the newest commit is always the one deployed
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
