@@ -1,5 +1,5 @@
 {% comment %}
-  KNU-PIL: "Publications | Patents" tabs for one person.
+  KNU-PIL: "Publications | Preprints | Patents" tabs for one person.
   Publications are picked from _bibliography/papers.bib by the person's `bib_name`
   (the regex is prepared by _plugins/pil_members.rb); patents from _data/patents.yml.
   Usage: {% include research_output.liquid person=some_member %}
@@ -10,16 +10,18 @@
 <h2 class="pil-h2 pil-h2-plain">Publications &amp; Patents</h2>
 <div class="pil-tabs" role="tablist">
 <button type="button" class="pil-tab is-active" data-tab="pubs" role="tab" aria-selected="true">Publications <span class="pil-count" data-count="pubs"></span></button>
+<button type="button" class="pil-tab" data-tab="pres" role="tab" aria-selected="false">Preprints <span class="pil-count" data-count="pres"></span></button>
 <button type="button" class="pil-tab" data-tab="pats" role="tab" aria-selected="false">Patents <span class="pil-count" data-count="pats"></span></button>
 </div>
 <div class="pil-panel" data-panel="pubs">
 {% if regex %}
-{% capture pil_pre %}{% bibliography --group_by none --query @misc[author~={{ regex }}] %}{% endcapture %}
+{% capture pil_pre %}{% bibliography --query @misc[author~={{ regex }}] %}{% endcapture %}
 {% capture pil_main %}{% bibliography --query !@misc[author~={{ regex }}] %}{% endcapture %}
 {% endif %}
-{% if pil_pre contains '<li' %}<div class="publications pil-publist"><h2 class="bibliography">Preprint</h2>{{ pil_pre }}</div>{% endif %}
-{% if pil_main contains '<li' %}<div class="publications pil-publist">{{ pil_main }}</div>{% endif %}
-{% unless pil_pre contains '<li' or pil_main contains '<li' %}<p class="pil-empty">No publications yet.</p>{% endunless %}
+{% if pil_main contains '<li' %}<div class="publications pil-publist">{{ pil_main }}</div>{% else %}<p class="pil-empty">No publications yet.</p>{% endif %}
+</div>
+<div class="pil-panel" data-panel="pres" hidden>
+{% if pil_pre contains '<li' %}<div class="publications pil-publist">{{ pil_pre }}</div>{% else %}<p class="pil-empty">No preprints yet.</p>{% endif %}
 </div>
 <div class="pil-panel" data-panel="pats" hidden>
 {% include patents.liquid name=p.name %}
@@ -31,8 +33,10 @@
     var tabs = root.querySelectorAll('.pil-tab');
     var panels = root.querySelectorAll('.pil-panel');
     var pubs = root.querySelectorAll('[data-panel="pubs"] ol.bibliography > li').length;
+    var pres = root.querySelectorAll('[data-panel="pres"] ol.bibliography > li').length;
     var pats = root.querySelectorAll('[data-panel="pats"] .pil-patent').length;
     root.querySelector('[data-count="pubs"]').textContent = pubs;
+    root.querySelector('[data-count="pres"]').textContent = pres;
     root.querySelector('[data-count="pats"]').textContent = pats;
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {

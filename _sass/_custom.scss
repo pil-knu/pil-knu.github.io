@@ -1,3 +1,5 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"); // Pretendard (only the characters a page uses are downloaded)
+
 /*******************************************************************************
  * KNU-PIL custom styles
  * Loaded last from assets/css/main.scss, so these rules override theme defaults.
@@ -17,10 +19,11 @@
   --global-footer-link-color: #f2f2ee;
 
   // Type scale, shared by every page (use these instead of new sizes):
-  //   display (Space Grotesk 700): 5rem home headline · 4rem page title · 2.25rem section · 1.75rem year group
-  //   sans (IBM Plex Sans):        2.4rem name · 1.75rem faculty name · 1.25rem item title (600)
-  //                                1.125rem lead · 1rem body · 0.875rem small
-  //   mono (IBM Plex Mono):        1.125rem news date · 0.95rem menu / row labels · 0.8rem caps labels · 0.75rem tags & chips
+  //   display (700): 5rem home headline · 4rem page title · 2.25rem section · 1.75rem year group
+  //   sans:          2.4rem name · 1.75rem faculty name · 1.25rem item title (600)
+  //                  1.125rem lead · 1rem body · 0.875rem small
+  //   "mono" role:   1.125rem news date · 0.95rem menu / row labels · 0.8rem caps labels · 0.75rem tags & chips
+  //                  (same typeface, with fixed-width digits so dates and numbers line up)
   --pil-title: 1.25rem;
   --pil-lead: 1.125rem;
   --pil-body: 1rem;
@@ -28,22 +31,52 @@
   --pil-mono-md: 0.95rem;
   --pil-mono-sm: 0.8rem;
   --pil-mono-xs: 0.75rem;
-  --pil-font-sans: "IBM Plex Sans", "IBM Plex Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --pil-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --pil-font-display: "Space Grotesk", "IBM Plex Sans", "IBM Plex Sans KR", system-ui, sans-serif;
+  // One typeface for the whole site: Pretendard (Latin + Korean), loaded at the top of this file.
+  // The three names are kept so each role can still get its own font later.
+  --pil-font-sans: "Pretendard", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --pil-font-mono: var(--pil-font-sans); // dates, numbers, menu, small labels
+  --pil-font-display: var(--pil-font-sans); // headline, page and section titles
   --pil-soft: #f5f5f2;
+}
+
+// Small link button (PDF, arXiv, Code, Google Patents ...): white, thin border, sans text,
+// green arrow; turns green on hover. Kept compact so publication rows stay short.
+@mixin pil-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid #dcdcd5;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: none;
+  font-family: var(--pil-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #3d3d39;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    background: #f2f8f6;
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
 }
 
 body {
   font-family: var(--pil-font-sans);
-  font-weight: 300; // Light body text on every screen (the 300 weight is loaded in _config.yml)
+  font-weight: 400; // body text: 400 on computers, 300 on phones (see the phone block at the bottom)
   color: var(--global-text-color);
 }
 
 // bold text (**...** in Markdown): Medium, two steps above the Light (300) body text
 strong,
 b {
-  font-weight: 500;
+  font-weight: 600; // phones: 500
 }
 
 /* ---------- Navbar: monospace, uppercase, underline on the active item ---------- */
@@ -70,6 +103,7 @@ b {
 
   .nav-link {
     font-family: var(--pil-font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 0.9rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -122,6 +156,7 @@ body {
 
 .pil-eyebrow {
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -203,6 +238,7 @@ body {
 
 .pil-more {
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.95rem;
   color: var(--global-text-color);
   white-space: nowrap;
@@ -231,71 +267,39 @@ body {
   line-height: 1.6;
 }
 
-.pil-news-item[hidden] {
-  display: none;
-}
-
 .pil-home-news {
-  scroll-margin-top: 6rem; // stay clear of the fixed menu when scrolling back up
+  scroll-margin-top: 6rem; // stay clear of the fixed menu
 }
 
-// thin full-width "View all news" / "Show less" button under the list
-.pil-more-btn {
-  display: block;
-  width: 100%;
-  margin-top: 1.5rem;
-  padding: 0.8rem 0;
-  border: 1px solid #d8d8d3;
-  border-radius: 8px;
-  background: #ffffff;
-  color: var(--global-text-color);
-  font-family: var(--pil-font-mono);
-  font-size: var(--pil-mono-sm);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  cursor: pointer;
+// fixed-height box that scrolls; the bottom fades while more news is below
+.pil-news-scroll {
+  max-height: 25rem; // about five news items; raise it to show more at once
+  overflow-y: auto;
+  padding-right: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cfcfc8 transparent;
 
-  &:hover {
-    background: #f5f5f2;
+  &::-webkit-scrollbar {
+    width: 6px;
   }
 
-  &[hidden] {
-    display: none;
-  }
-}
-
-.pil-pager {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 1.5rem;
-
-  &[hidden] {
-    display: none;
-  }
-}
-
-.pil-page-btn {
-  min-width: 2.75rem;
-  padding: 0.7rem 0.6rem;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--global-text-color);
-  font-family: var(--pil-font-mono);
-  font-size: var(--pil-mono-sm);
-  font-weight: 600;
-  cursor: pointer;
-
-  &.is-active {
-    background: var(--global-text-color);
-    color: #ffffff;
+  &::-webkit-scrollbar-thumb {
+    background: #cfcfc8;
+    border-radius: 3px;
   }
 
-  &:disabled {
-    opacity: 0.35;
-    cursor: default;
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  &.is-scrollable:not(.is-end) {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5rem), transparent);
+  }
+
+  .pil-news-item:last-child {
+    border-bottom: 0;
   }
 }
 
@@ -307,6 +311,7 @@ body {
 
 .pil-news-date {
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   font-size: var(--pil-lead);
   color: var(--global-theme-color);
@@ -327,6 +332,7 @@ body {
 
   .abbr abbr {
     font-family: var(--pil-font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -355,29 +361,15 @@ body {
   }
 
   .links a.btn {
-    display: inline-block;
-    font-family: var(--pil-font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1rem;
-    padding: 0.2rem 0.65rem;
+    @include pil-chip;
     margin: 0.15rem 0.35rem 0.15rem 0;
-    border: 0;
-    border-radius: 6px;
-    background: #efefeb;
-    color: var(--global-text-color);
-    text-transform: none;
-
-    &:hover {
-      background: #e2e2dc;
-      color: var(--global-text-color);
-    }
   }
 
   // arrow on links that open a page (not on the ABS / BIB toggles)
   .links a.btn[href^="http"]::after,
   .links a.btn[href^="/"]::after {
-    content: " ↗";
+    content: "↗";
+    color: var(--global-theme-color);
   }
 }
 
@@ -433,6 +425,7 @@ body {
 /* ---------- Small shared pieces ---------- */
 .pil-mono {
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .pil-muted {
@@ -446,6 +439,7 @@ body {
 
 .pil-link {
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.85rem;
   color: var(--global-theme-color);
 }
@@ -453,6 +447,7 @@ body {
 .pil-btn {
   display: inline-block;
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   text-transform: uppercase;
   border: 1px solid var(--global-text-color);
@@ -471,6 +466,7 @@ body {
   justify-self: end;
   white-space: nowrap;
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--pil-mono-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -482,6 +478,7 @@ body {
 .pil-label {
   margin-bottom: 0.6rem;
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   font-size: var(--pil-mono-sm);
   letter-spacing: 0.08em;
@@ -542,6 +539,7 @@ ul.pil-dash {
 
 .pil-row-k {
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--pil-mono-md);
   font-weight: 600;
   color: var(--global-theme-color);
@@ -593,6 +591,7 @@ ul.pil-dash {
 .pil-back {
   align-self: flex-start;
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.85rem;
   color: var(--global-text-color-light);
 }
@@ -640,38 +639,64 @@ ul.pil-dash {
 }
 
 /* ---------- Tabs ---------- */
+// segmented control: gray track, the active tab is a white card with green text
 .pil-tabs {
-  display: flex;
-  gap: 2rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--global-divider-color);
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  margin-bottom: 1.75rem;
+  border-radius: 10px;
+  background: #efefea;
 }
 
 .pil-tab {
-  padding: 0.75rem 0;
+  flex: 0 0 auto;
+  padding: 0.55rem 1.2rem;
   border: 0;
-  background: none;
-  font: inherit;
-  font-size: 1.1rem;
-  color: var(--global-text-color-light);
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--pil-font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #5f5f59;
+  white-space: nowrap;
   cursor: pointer;
-
-  &.is-active {
-    font-weight: 600;
-    color: var(--global-text-color);
-    box-shadow: inset 0 -2px 0 var(--global-theme-color);
-  }
+  transition: background-color 0.15s, color 0.15s;
 
   &:hover {
     color: var(--global-text-color);
     text-decoration: none;
   }
+
+  &.is-active {
+    background: #ffffff;
+    color: var(--global-theme-color);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
 }
 
 .pil-count {
-  font-family: var(--pil-font-mono);
-  font-size: 0.8rem;
-  color: var(--global-text-color-light);
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  font-family: var(--pil-font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #5f5f59;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.pil-tab.is-active .pil-count {
+  background: #e3f1ec;
+  color: var(--global-theme-color);
 }
 
 .pil-panel[hidden] {
@@ -721,6 +746,7 @@ ul.pil-dash {
   background-color: var(--global-theme-color);
   color: #ffffff;
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--pil-mono-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -826,28 +852,15 @@ ul.pil-dash {
 
 /* ---------- Link chip (patents, anywhere else) ---------- */
 .pil-chip-link {
-  display: inline-block;
-  font-family: var(--pil-font-mono);
-  font-size: var(--pil-mono-xs);
-  font-weight: 600;
-  line-height: 1rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 6px;
-  background: #efefeb;
-  color: var(--global-text-color);
+  @include pil-chip;
 
   &::after {
-    content: " ↗";
+    content: "↗";
+    color: var(--global-theme-color);
   }
 
   &.pil-chip-internal::after {
     content: none; // links inside the site: no "opens elsewhere" arrow
-  }
-
-  &:hover {
-    background: #e2e2dc;
-    color: var(--global-text-color);
-    text-decoration: none;
   }
 }
 
@@ -875,7 +888,10 @@ ul.pil-dash {
 .pil-patent-numbers {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--global-theme-color); // green bar grouping the filings of one invention
 }
 
 .pil-patent-numbers > div {
@@ -886,6 +902,7 @@ ul.pil-dash {
   font-size: 0.95rem;
 
   .pil-mono {
+    min-width: 10rem; // same width for every number so the dates line up
     font-weight: 600;
   }
 }
@@ -958,6 +975,7 @@ ul.pil-dash {
   background: var(--global-theme-color);
   color: #ffffff;
   font-family: var(--pil-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--pil-mono-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -1046,6 +1064,24 @@ footer.pil-footer {
 /* ---------- Phones: everything a little smaller ---------- */
 // Only screens up to 576px wide (phones). Desktop and tablet sizes are unchanged.
 @media (max-width: 576px) {
+  body {
+    font-weight: 300; // lighter body text on small screens
+  }
+
+  strong,
+  b {
+    font-weight: 500;
+  }
+
+  .pil-tab {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .pil-news-scroll {
+    max-height: 28rem; // items wrap to more lines on a phone
+  }
+
   html {
     font-size: 15px; // every rem-based size shrinks by about 6%
   }

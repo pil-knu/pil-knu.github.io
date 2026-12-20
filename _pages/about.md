@@ -10,9 +10,7 @@ social: false
 
 announcements:
   enabled: true
-  scrollable: false
-  limit: 5 # news items shown before "View all news"
-  per_page: 20 # news items per page after expanding
+  # all items from _data/news.yml, in a box that scrolls (height: .pil-news-scroll in _sass/_custom.scss)
 
 latest_posts:
   enabled: false

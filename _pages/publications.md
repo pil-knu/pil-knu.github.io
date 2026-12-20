@@ -7,11 +7,10 @@ nav_order: 3
 ---
 
 {% comment %}
-  Generated from _bibliography/papers.bib: @misc entries under "Preprint", everything else by year.
+  Generated from _bibliography/papers.bib: conference and journal papers (everything except @misc), by year.
+  Preprints (@misc) have their own tab: _pages/preprints.md.
 {% endcomment %}
 <div class="pil-page">
-<div class="pil-tabs pil-tabs-links"><a class="pil-tab is-active" href="{{ '/publications/' | relative_url }}">Publications</a><a class="pil-tab" href="{{ '/publications/patents/' | relative_url }}">Patents</a></div>
-{% capture pil_pre %}{% bibliography --group_by none --query @misc %}{% endcapture %}
-{% if pil_pre contains '<li' %}<div class="publications pil-publist"><h2 class="bibliography">Preprint</h2>{{ pil_pre }}</div>{% endif %}
+{% include pub_tabs.liquid active="publications" %}
 <div class="publications pil-publist">{% bibliography --query !@misc %}</div>
 </div>

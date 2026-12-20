@@ -1,0 +1,9 @@
+{% comment %}
+  KNU-PIL: "Publications | Preprints | Patents" tabs at the top of the three list pages.
+  Usage: {% include pub_tabs.liquid active="publications" %}   (publications | preprints | patents)
+{% endcomment %}
+<nav class="pil-tabs pil-tabs-links" aria-label="Publication lists">
+<a class="pil-tab{% if include.active == 'publications' %} is-active{% endif %}" href="{{ '/publications/' | relative_url }}"{% if include.active == 'publications' %} aria-current="page"{% endif %}>Publications</a>
+<a class="pil-tab{% if include.active == 'preprints' %} is-active{% endif %}" href="{{ '/publications/preprints/' | relative_url }}"{% if include.active == 'preprints' %} aria-current="page"{% endif %}>Preprints</a>
+<a class="pil-tab{% if include.active == 'patents' %} is-active{% endif %}" href="{{ '/publications/patents/' | relative_url }}"{% if include.active == 'patents' %} aria-current="page"{% endif %}>Patents</a>
+</nav>

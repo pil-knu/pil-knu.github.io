@@ -3,7 +3,7 @@
   Reads every item from _data/news.yml (one file for all news), newest first:
   green year.month, a colored icon for the item's `type` (paper, project, member, seminar, other)
   and the text (Markdown allowed).
-  The home page shows the latest few and expands the rest in place (see _layouts/about.liquid).
+  The home page shows them in a fixed-height box that scrolls (see _layouts/about.liquid).
 {% endcomment %}
 <div class="news">
   {% assign pil_news = site.data.news | sort: 'date' | reverse %}

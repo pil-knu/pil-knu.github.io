@@ -1,7 +1,7 @@
 # News: date (YYYY-MM-DD), type (paper | project | member | seminar | other), text (Markdown). Any order; sorted by date on the site.
 - date: 2026-12-17
   type: paper
-  text: "Our paper *Whether to Distill Across Modalities: An Exact Gain Identity and a Decision Rule* has been accepted to **ICLR 2027**."
+  text: "**One paper has been accepted to ICLR 2027**: “Whether to Distill Across Modalities: An Exact Gain Identity and a Decision Rule”."
 
 - date: 2026-10-07
   type: project
@@ -37,7 +37,7 @@
 
 - date: 2026-09-01
   type: paper
-  text: "Two papers have been accepted to **NeurIPS 2026**: *Codebook-Guided Cross-Modal Knowledge Distillation for Structurally Heterogeneous Features* and *FinAl: Fine-grained Alignment for Detail-Preserving Medical Vision-Language Pretraining*."
+  text: "**Two papers have been accepted to NeurIPS 2026**: “Codebook-Guided Cross-Modal Knowledge Distillation for Structurally Heterogeneous Features” and “FinAl: Fine-grained Alignment for Detail-Preserving Medical Vision-Language Pretraining”."
 
 - date: 2026-06-01
   type: project
@@ -45,7 +45,7 @@
 
 - date: 2026-04-01
   type: paper
-  text: "Our paper *Cross-Modal Feature Distillation via Sample-Aware Adaptive Masking* has been published in **IEEE Access**."
+  text: "**One paper has been published in IEEE Access**: “Cross-Modal Feature Distillation via Sample-Aware Adaptive Masking”."
 
 - date: 2026-03-02
   type: member
@@ -57,7 +57,7 @@
 
 - date: 2025-10-01
   type: paper
-  text: "Our paper *Multi-Agent Visual Reasoning for Out-of-Distribution Detection in Complex Road Environments* has been published in **IEEE Access**."
+  text: "**One paper has been published in IEEE Access**: “Multi-Agent Visual Reasoning for Out-of-Distribution Detection in Complex Road Environments”."
 
 - date: 2025-09-01
   type: project
@@ -65,11 +65,11 @@
 
 - date: 2025-05-01
   type: paper
-  text: "Three papers have been accepted to **IEEE AVSS 2025**: *Distributional Uncertainty for Out-of-Distribution Detection*, *CoT-Segmenter: Enhancing OOD Detection in Dense Road Scenes via Chain-of-Thought Reasoning*, and *Active Learning for Finely-Categorized Image-Text Retrieval by Selecting Hard Negative Unpaired Samples*."
+  text: "**Three papers have been accepted to IEEE AVSS 2025**: “Distributional Uncertainty for Out-of-Distribution Detection”, “CoT-Segmenter: Enhancing OOD Detection in Dense Road Scenes via Chain-of-Thought Reasoning”, and “Active Learning for Finely-Categorized Image-Text Retrieval by Selecting Hard Negative Unpaired Samples”."
 
 - date: 2025-04-01
   type: paper
-  text: "Our paper *Generating Visual-adaptive Audio Representation for Audio Recognition* has been published in **Pattern Recognition Letters**."
+  text: "**One paper has been published in Pattern Recognition Letters**: “Generating Visual-adaptive Audio Representation for Audio Recognition”."
 
 - date: 2025-03-01
   type: other
