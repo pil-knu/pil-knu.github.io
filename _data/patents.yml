@@ -8,6 +8,16 @@
 # url: null indicates that no independent public document has been confirmed.
 # Last checked: 2026-12-20.
 
+- title: Method and apparatus for detail-preserving medical vision-language pretraining
+  inventors: [Jongsu Youn, Dongyoung Lee, JaeHyeong Bae, Sang-Il Choi, Sangtae Choi, Dae Ung Jo, Jongwon Choi]
+  numbers:
+    - { country: KR, number: "10-2026-0259195", filed: 2026-12-11, status: filed, url: null }
+
+- title: Method and apparatus for modality-aware selective CT scan alert
+  inventors: [Jongwon Choi, Sangtae Choi, Sang-Il Choi, Dae Ung Jo, JaeHyeong Bae, Jongsu Youn]
+  numbers:
+    - { country: KR, number: "10-2026-0220131", filed: 2026-11-06, status: filed, url: null }
+
 - title: Device and method with road object recognition
   inventors: [Moonsub Byeon, Hongje Seong, Junho Cho, Jiyeoup Jeong, Jiwon Lee, Ui Kun Kwon, Dae Ung Jo]
   numbers:
