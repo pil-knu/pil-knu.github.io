@@ -3,6 +3,7 @@
   Usage: {% include patents.liquid %}                 -> all patents
          {% include patents.liquid name="Dae Ung Jo" %} -> only patents with this inventor
   Inventors who are lab members (same `name:` as in _members/) link to their page.
+  Each number links to Google Patents; `url: null` shows no link, `url: https://...` links there instead.
 {% endcomment %}
 {% assign pil_patent_count = 0 %}
 <div class="pil-patents">
@@ -12,7 +13,7 @@
 <div class="pil-patent">
 <div class="pil-patent-title">{{ pat.title }}</div>
 <div class="pil-patent-inventors">{% for inv in pat.inventors %}{% assign mem = site.members | where: 'name', inv | first %}{% if mem %}{% assign mem_link = mem.link | default: mem.url %}<a href="{{ mem_link | relative_url }}">{{ inv }}</a>{% else %}{{ inv }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
-<div class="pil-patent-numbers">{% for x in pat.numbers %}<div><span class="pil-mono">{{ x.number }}</span><span class="pil-muted">filed on {{ x.filed }}</span><a class="pil-chip-link" href="https://patents.google.com/patent/{{ x.number }}/en">Google Patents</a></div>{% endfor %}</div>
+<div class="pil-patent-numbers">{% for x in pat.numbers %}<div><span class="pil-mono">{{ x.number }}</span><span class="pil-muted">filed on {{ x.filed }}{% if x.granted %} · granted on {{ x.granted }}{% endif %}{% if x.relation %} · {{ x.relation }}{% endif %}{% if x.status == 'filed' %} · not yet published{% endif %}</span>{% if x contains 'url' %}{% if x.url %}<a class="pil-chip-link" href="{{ x.url }}">Link</a>{% endif %}{% else %}<a class="pil-chip-link" href="https://patents.google.com/patent/{{ x.number }}/en">Google Patents</a>{% endif %}</div>{% endfor %}</div>
 </div>
 {% endif %}
 {% endfor %}
